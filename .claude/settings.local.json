@@ -1,0 +1,33 @@
+{
+  "permissions": {
+    "allow": [
+      "Read(//c/c/Users/thekr/Downloads/**)",
+      "Read(//c/c/Users/thekr/Downloads/New folder/**)",
+      "Bash(node --check assets/js/screens.js)",
+      "Bash(node --check assets/js/audio.js)",
+      "Bash(python3 -)",
+      "PowerShell($f = \"c:\\\\Users\\\\thekr\\\\Downloads\\\\New folder\\\\KG-ENGINE-v5__PORTFOLIO-WEBSITE-MEGA-PROMPT.txt\"; $c = Get-Content $f -Raw; \"Chars: $\\($c.Length\\)\"; \"Lines: $\\(\\(Get-Content $f\\).Count\\)\"; \"Words: $\\(\\( $c -split '\\\\s+'\\).Count\\)\")",
+      "PowerShell($f=\"c:\\\\Users\\\\thekr\\\\Downloads\\\\New folder\\\\prompt-build\\\\sections\\\\s05a.md\"; $c=[System.IO.File]::ReadAllText\\($f\\); \"CHARS=$\\($c.Length\\)\"; \"FIRSTLINE=$\\(\\($c -split \"`n\"\\)[0]\\)\")",
+      "PowerShell(\\(Get-Content -Raw \"c:\\\\Users\\\\thekr\\\\Downloads\\\\New folder\\\\prompt-build\\\\sections\\\\s02b.md\"\\).Length)",
+      "PowerShell($c = Get-Content -Raw -Encoding utf8 \"c:\\\\Users\\\\thekr\\\\Downloads\\\\New folder\\\\prompt-build\\\\sections\\\\s17c.md\"; $c.Length)",
+      "PowerShell(\\(Get-Content \"c:\\\\Users\\\\thekr\\\\Downloads\\\\New folder\\\\prompt-build\\\\sections\\\\s22c.md\" -Raw\\).Length)",
+      "PowerShell($c = [System.IO.File]::ReadAllText\\(\"c:\\\\Users\\\\thekr\\\\Downloads\\\\New folder\\\\prompt-build\\\\sections\\\\s25c.md\"\\); $c.Length)",
+      "Bash(grep -o 'this.setSize=function\\(t,e,n[^}]\\\\{0,160\\\\}' 'c:/Users/thekr/Downloads/New folder/lumen/assets/vendor/three.min.js')",
+      "Bash(grep -oE 'constructor\\\\\\(t=1,e=1,n=0,i=2\\\\\\)\\\\{super\\\\\\(t,e\\\\\\),this\\\\.\\(isPointLight|type=\"PointLight\"\\)[^}]{0,40}' 'c:/Users/thekr/Downloads/New folder/lumen/assets/vendor/three.min.js')",
+      "Bash(grep -oE '.{0,30}type=\"TorusKnotGeometry\"' 'c:/Users/thekr/Downloads/New folder/lumen/assets/vendor/three.min.js')",
+      "Bash(grep -oE 'constructor\\\\\\([^\\)]*\\\\\\)\\\\{super\\\\\\(\\\\\\),this\\\\.type=\"TorusKnotGeometry\"' 'c:/Users/thekr/Downloads/New folder/lumen/assets/vendor/three.min.js')",
+      "Bash(node --check assets/js/scene3d.js)",
+      "Bash(mv .assetbuild/node_modules ./node_modules)",
+      "Bash(node scripts/build-assets.mjs)",
+      "Bash(echo \"EXIT $?\")",
+      "Bash(ls -la assets/video/)",
+      "Bash(ls -la assets/img/)",
+      "PowerShell(Get-ChildItem \"C:\\\\Users\\\\thekr\\\\Downloads\\\\New folder\\\\lumen\\\\assets\\\\video\",\"C:\\\\Users\\\\thekr\\\\Downloads\\\\New folder\\\\lumen\\\\assets\\\\img\" | Select-Object Name, @{N='MB';E={[math]::Round\\($_.Length/1MB,2\\)}} | Format-Table -AutoSize)",
+      "Bash(ls -la \"../KrishLatestResume.pdf\")",
+      "Bash(ls -la assets/docs/)",
+      "Bash(ls -la docs/)",
+      "Bash(node -e ' *)",
+      "Bash(node scripts/fetch-fonts.mjs)"
+    ]
+  }
+}

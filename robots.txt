@@ -1,0 +1,5 @@
+# KG // LUMEN — Krish Gangani · Unreal Engine Game Developer
+User-agent: *
+Allow: /
+
+Sitemap: https://krishgangani.com/sitemap.xml

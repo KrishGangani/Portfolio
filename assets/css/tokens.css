@@ -1,0 +1,116 @@
+/* ===================================================================
+   KG // LUMEN — DESIGN TOKENS  (Canonical Spine §4–§8)
+   Adaptive soft-light (default) + soft-dark (CRED) themes.
+   Every hex / ease / clamp is canonical. Indigo is the ONLY interactive color.
+   =================================================================== */
+
+:root {
+  /* ---- Typography (§7) ---- */
+  --font-display: "Hanken Grotesk", "Clash Display", system-ui, sans-serif;
+  --font-ui: "Manrope", "General Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+
+  --fs-hero:  clamp(2.4rem, 1.2rem + 6vw, 6.5rem);
+  --fs-h1:    clamp(2rem, 1.3rem + 3.2vw, 4rem);
+  --fs-h2:    clamp(1.5rem, 1.1rem + 1.9vw, 2.6rem);
+  --fs-h3:    clamp(1.2rem, 1rem + 0.9vw, 1.6rem);
+  --fs-body:  clamp(1rem, 0.96rem + 0.25vw, 1.125rem);
+  --fs-small: clamp(0.8125rem, 0.78rem + 0.15vw, 0.9375rem);
+  --fs-label: clamp(0.6875rem, 0.66rem + 0.1vw, 0.8125rem);
+
+  /* ---- Spacing (8px base) (§6) ---- */
+  --s-1: 4px;  --s-2: 8px;  --s-3: 12px; --s-4: 16px; --s-5: 24px;
+  --s-6: 32px; --s-7: 48px; --s-8: 64px; --s-9: 96px; --s-10: 128px;
+  --gutter: clamp(16px, 2vw, 32px);
+  --container: 1240px;
+  --container-wide: 1440px;
+  --inset: clamp(20px, 5vw, 80px);
+
+  /* ---- Radii (soft, CRED DNA) (§5) ---- */
+  --r-sm: 12px; --r-md: 20px; --r-lg: 28px; --r-xl: 36px; --r-pill: 999px;
+
+  /* ---- Motion (§8) — soft, weighted, never glitchy ---- */
+  --ease-soft:  cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-glide: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-back:  cubic-bezier(0.34, 1.4, 0.6, 1);
+  --dur-micro: 180ms;
+  --dur-enter: 600ms;
+  --dur-scene: 900ms;
+}
+
+/* =============== SOFT-LIGHT THEME (default) =============== */
+:root, [data-theme="light"] {
+  color-scheme: light;
+  --paper:        #F7F5F2;
+  --paper-2:      #FBFAF8;
+  --surface:      #FFFFFF;
+  --ink:          #16151A;
+  --ink-2:        #46454E;
+  --muted:        #6B6A73;
+  --hairline:     #E7E3DD;
+  --indigo:       #5B5BD6;
+  --indigo-deep:  #3F3FB0;
+  --indigo-soft:  #EBEBFB;
+  --gold:         #C8A86B;
+
+  --lavender: #C9C2F2;  --lavender-ink: #6E63E6;
+  --peach:    #F6C9B8;  --peach-ink:    #D17A5B;
+  --mint:     #BFE6CF;  --mint-ink:     #2E9E6B;
+  --sky:      #C4E2F2;  --sky-ink:      #3E91C9;
+  --butter:   #F4E6BE;  --butter-ink:   #B98A2E;
+  --rose:     #F3C7CE;  --rose-ink:     #C26173;
+  --lilac:    #E0CBEC;  --lilac-ink:    #9B6FBF;
+
+  --ok:   #2E9E6B;
+  --warn: #C8893E;
+  --err:  #C25B5B;
+  --err-ink: #B23636; /* darker error ink for body text: >=4.5:1 on #FFFFFF and #FBFAF8 (--err reserved for 1px borders) */
+
+  --sheen: linear-gradient(180deg, rgba(255,255,255,.65), rgba(255,255,255,0));
+  --glass-tint: 62%;
+  --shadow-1: 0 1px 2px rgba(22,21,26,.05), 0 8px 24px rgba(22,21,26,.06), 0 24px 60px rgba(22,21,26,.07);
+  --shadow-2: 0 2px 6px rgba(22,21,26,.06), 0 16px 40px rgba(22,21,26,.10), 0 40px 90px rgba(22,21,26,.10);
+  --shadow-press: inset 0 2px 8px rgba(22,21,26,.10);
+  --light-glow: rgba(255,255,255,.9);
+  --focus-ring: 0 0 0 3px rgba(91,91,214,.35);
+}
+
+/* =============== SOFT-DARK THEME (CRED-mode) =============== */
+[data-theme="dark"] {
+  color-scheme: dark;
+  --paper:        #0F0F14;
+  --paper-2:      #15151C;
+  --surface:      #1B1B24;
+  --ink:          #F2F0F6;
+  --ink-2:        #C7C5D2;
+  --muted:        #8B8A98;
+  --hairline:     #2A2A36;
+  --indigo:       #8E8BF0;
+  --indigo-deep:  #A6A3FF;
+  --indigo-soft:  #23233A;
+  --gold:         #E8C37E;
+
+  --lavender: #B8AFE8;  --lavender-ink: #B7AEF6;
+  --peach:    #E8B6A2;  --peach-ink:    #F0A98C;
+  --mint:     #A6D9BC;  --mint-ink:     #84E0B0;
+  --sky:      #A9D3EC;  --sky-ink:      #8CCBF2;
+  --butter:   #E6D3A0;  --butter-ink:   #E6C879;
+  --rose:     #E6B3BC;  --rose-ink:     #F0A6B4;
+  --lilac:    #CDB6DD;  --lilac-ink:    #D0A9EC;
+
+  --ok:   #6FD3A0;
+  --warn: #E6B36B;
+  --err:  #E68B8B;
+  --err-ink: #E68B8B; /* dark theme: light err already passes (6.86:1 on surface) */
+
+  --sheen: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,0));
+  --glass-tint: 70%;
+  --shadow-1: 0 1px 2px rgba(0,0,0,.4), 0 12px 36px rgba(0,0,0,.4), 0 0 40px rgba(142,139,240,.06);
+  --shadow-2: 0 2px 8px rgba(0,0,0,.5), 0 20px 60px rgba(0,0,0,.5), 0 0 60px rgba(142,139,240,.10);
+  --shadow-press: inset 0 2px 8px rgba(0,0,0,.4);
+  --light-glow: rgba(174,170,255,.5);
+  --focus-ring: 0 0 0 3px rgba(142,139,240,.45);
+}
+
+/* per-project accent (set on detail roots; falls back to indigo) */
+:root { --accent: var(--indigo); --accent-soft: var(--indigo-soft); }
