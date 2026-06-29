@@ -1,1 +1,1 @@
-# Ignore OS and editor files\n.DS_Store\nThumbs.db\n.vscode/\n*.log\n# Vercel build cache\n.vercel/\n# Node artifacts\nnode_modules/\n
+# Ignore OS and editor files\n.DS_Store\nThumbs.db\n.vscode/\n*.log\n# Vercel build cache\n.vercel/\n# Node artifacts\nnode_modules/\n# Ignore editor/workspace hidden files\n.claude/\ndesktop.ini
