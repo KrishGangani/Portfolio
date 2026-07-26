@@ -100,7 +100,7 @@ KG.pages = (function () {
         "</div>" +
         "<div class='hero-stage reveal'>" +
           "<img src='" + p.portrait + "' alt='Krish Gangani — Unreal Engine Game Developer' data-fallback3d width='800' height='1000' decoding='async'/>" +
-          "<div class='frame-label'>KG · LUMEN — rendered live · drag to rotate</div>" +
+          "<div class='frame-label'>KG · LUMEN — high-quality portrait</div>" +
         "</div>" +
       "</div>" +
       "<div class='statline reveal'>" +
@@ -118,7 +118,6 @@ KG.pages = (function () {
       if (line) { line.textContent = tl[0];
         if (!KG.store.get("reducedMotion")) root._timer = setInterval(function () { i = (i + 1) % tl.length; line.textContent = tl[i]; KG.audio.play("move"); }, 3600); }
       root.querySelectorAll(".work-card").forEach(function (cardEl) { var pr = D().project(cardEl.getAttribute("data-slug")); if (pr) mountVideo(cardEl, pr); });
-      if (KG.scene3d) KG.scene3d.avatar(root.querySelector(".hero-stage"), p.portrait);
     }
     var jsonld = { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: D().faq.map(function (f) {
       return { "@type": "Question", name: f[0], acceptedAnswer: { "@type": "Answer", text: f[1] } }; }) };
@@ -292,7 +291,7 @@ KG.pages = (function () {
       "</div>";
     return { title: pageTitle("About"), desc: "Self-directed UE5 developer building gameplay systems in C++ and Blueprint. B.E. IT, SSASIT Surat.", accent: "#5B5BD6", node: node(html),
       jsonld: { "@context": "https://schema.org", "@type": "ProfilePage", mainEntity: { "@type": "Person", name: "Krish Gangani", alternateName: "Gangani Krish Prakashbhai", jobTitle: "Unreal Engine Game Developer", address: { "@type": "PostalAddress", addressLocality: "Surat", addressCountry: "IN" } } },
-      mount: function (r) { KG.ui.reveal(r); if (KG.scene3d) KG.scene3d.avatar(r.querySelector(".about-portrait"), p.portrait); } };
+      mount: function (r) { KG.ui.reveal(r); } };
   }
 
   /* ================= SKILLS (§18) ================= */

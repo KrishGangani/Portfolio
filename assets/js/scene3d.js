@@ -209,30 +209,9 @@ KG.scene3d = (function () {
   }
   function srgb(THREE, tex) { try { if ("colorSpace" in tex && THREE.SRGBColorSpace) tex.colorSpace = THREE.SRGBColorSpace; else if (THREE.sRGBEncoding) tex.encoding = THREE.sRGBEncoding; } catch (e) {} }
 
-  // §13 — stylized interactive 3D avatar (portrait on a softly-curved, lit, drag-rotatable plane)
+  // Portrait stays as the original image; no 3D effect, no rotation, no distortion.
   function avatar(container, url) {
-    ensure(function (ok) {
-      if (!ok || !container) return;
-      mount(container, function (THREE, c) {
-        var grp = new THREE.Group(); c.scene.add(grp);
-        var geo = new THREE.PlaneGeometry(2.4, 3.2, 36, 36);
-        var pos = geo.attributes.position;
-        for (var i = 0; i < pos.count; i++) { var x = pos.getX(i), y = pos.getY(i); pos.setZ(i, -(x * x) * 0.14 - (y * y) * 0.02); }
-        pos.needsUpdate = true; geo.computeVertexNormals();
-        var mat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.82, metalness: 0.0 });
-        var mesh = new THREE.Mesh(geo, mat); grp.add(mesh);
-        try { new THREE.TextureLoader().load(url, function (tex) { srgb(THREE, tex); mat.map = tex; mat.needsUpdate = true; }, undefined, function () {}); } catch (e) {}
-        c.scene.add(new THREE.AmbientLight(0xffffff, 0.85));
-        var rim = new THREE.PointLight(0x9b8bf0, 14, 22); rim.position.set(-3, 2, 3); c.scene.add(rim);
-        var key = new THREE.DirectionalLight(0xfff4e8, 0.8); key.position.set(2, 2, 5); c.scene.add(key);
-        c.camera.position.set(0, 0, 5.2);
-        var dr = dragRotate(c.renderer.domElement);
-        return {
-          update: function (t, p) { var s = dr.tick(p); grp.rotation.y = s.yaw; grp.rotation.x = s.pitch; grp.position.y = Math.sin(t * 0.8) * 0.04; },
-          dispose: function () { dr.dispose(); }
-        };
-      });
-    });
+    return null;
   }
 
   // §15 — per-project 3D dioramas
